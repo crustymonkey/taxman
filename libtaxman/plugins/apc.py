@@ -61,13 +61,13 @@ class APCCollector(BaseCollector):
             line = line.strip().lower()
             if not line:
                 continue
-            
+
             try:
                 key, val = [s.strip() for s in line.split(':', maxsplit=1)]
                 if key == 'bcharge':
                     ret['charge.perc'] = float(val.split()[0])
                 elif key == 'status':
-                    ret['status'] = 1 if val == 'online' else 0
+                    ret['status'] = 1 if 'online' in val else 0
                 elif key == 'timeleft':
                     t, unit = val.split()
                     ret['time_left'] = self._time2sec(t, unit)
