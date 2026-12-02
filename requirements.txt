@@ -7,3 +7,4 @@ speedtest-cli==2.1.3
 unbound_console==0.6.4
 kubernetes==31
 python-opn>=0.1.2
+Enphase-API>=1.0
