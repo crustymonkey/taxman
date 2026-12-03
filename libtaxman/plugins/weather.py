@@ -36,6 +36,7 @@ class WeatherCollector(BaseCollector):
         try:
             for norm_city, city in self.cities.items():
                 wthr_data = self._get_remote_data_by_id(city['_id'])
+                logging.debug(f'Raw weather data: {wthr_data}')
                 aqi_data = self._get_remote_aqi_data(
                     city['coord']['lat'],
                     city['coord']['lon'],
@@ -57,6 +58,14 @@ class WeatherCollector(BaseCollector):
                 values=[tmp[c]['weather']['main']['temp'] for c in tmp],
                 dsnames=list(tmp.keys()),
                 dtype_instance=dtype_inst,
+                interval=int(self.config['interval']),
+            ),
+            Gdata(
+                plugin='weather',
+                dstypes=['gauge'] * len(tmp),
+                values=[tmp[c]['weather']['clouds']['all'] for c in tmp],
+                dsnames=list(tmp.keys()),
+                dtype_instance='cloud_perc',
                 interval=int(self.config['interval']),
             ),
         ]
