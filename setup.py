@@ -10,7 +10,7 @@ def get_requirements():
 
 setup(
     name='taxman',
-    version='0.5.5',
+    version='0.6.0',
     author='Jay Deiman',
     author_email='admin@splitstreams.com',
     description=(
