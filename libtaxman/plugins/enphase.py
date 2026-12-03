@@ -38,6 +38,10 @@ class EnphaseCollector(BaseCollector):
         prod_w = self.cur_watts(data.get("production", []), "production")
         if prod_w is None:
             prod_w = next((e["wNow"] for e in production if e.get("type") == "inverters"), None)
+        # There are cases where this value is negative.  Set it to zero in these cases
+        if prod_w < 0:
+            prod_w = 0
+
         cons_w = self.cur_watts(data.get("consumption", []), "total-consumption")
 
         return [
