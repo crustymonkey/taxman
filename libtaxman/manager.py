@@ -38,9 +38,9 @@ class CollectorManager:
                 if pi.inst.next_sched <= now:
                     pi.inst.run_now()
 
-            sl_time = self._get_next_sleep()
-            logging.debug(f'Sleeping for {sl_time:.02f}')
-            time.sleep(sl_time)
+            #sl_time = self._get_next_sleep()
+            #logging.debug(f'Sleeping for {sl_time:.02f}')
+            time.sleep(0.5)
 
         # If we get here, stop was set so we stop the plugin threads and
         # the submitter
