@@ -36,14 +36,15 @@ class WeatherCollector(BaseCollector):
         try:
             for norm_city, city in self.cities.items():
                 wthr_data = self._get_remote_data_by_id(city['_id'])
-                logging.debug(f'Raw weather data: {wthr_data}')
                 aqi_data = self._get_remote_aqi_data(
                     city['coord']['lat'],
                     city['coord']['lon'],
                 )
-                aqi_types = list(aqi_data.keys()) if aqi_types == [] else []
+                if aqi_types == [] and aqi_data:
+                    aqi_types = list(aqi_data.keys())
                 if wthr_data and aqi_data:
                     tmp[norm_city] = {'weather': wthr_data, 'aqi': aqi_data}
+                    logging.debug(f'Raw weather data: {tmp}')
         except Exception as e:
             logging.exception(f"Failed to get weather/aqi data: {e}")
             return None
